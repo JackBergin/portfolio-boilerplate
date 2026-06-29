@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Blueprint Draft — default (:root) */
+:root {
+  --bg-rgb: 11 36 71;
+  --panel-rgb: 14 44 87;
+  --card-rgb: 14 44 87;
+  --ink-rgb: 234 242 255;
+  --line-rgb: 220 235 255;
+  --a1-rgb: 95 224 255;
+  --a2-rgb: 43 183 224;
+  --a3-rgb: 124 240 192;
+  --a4-rgb: 255 200 87;
+  --radius: 2px;
+  --grid: 22px;
+  --border-color: rgba(95, 224, 255, 0.5);
+  --border-hover: rgba(95, 224, 255, 0.12);
+}
+
+/* Whiteprint — light variant */
+.light {
+  --bg-rgb: 244 248 255;
+  --panel-rgb: 232 240 252;
+  --card-rgb: 232 240 252;
+  --ink-rgb: 11 36 71;
+  --line-rgb: 11 36 71;
+  --border-color: rgba(43, 183, 224, 0.55);
+  --border-hover: rgba(43, 183, 224, 0.1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink font-body antialiased;
+    line-height: 1.6;
+  }
+}
+
+@layer components {
+  .grid-bg {
+    background-image:
+      linear-gradient(rgb(var(--line-rgb) / 0.18) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--line-rgb) / 0.18) 1px, transparent 1px);
+    background-size: var(--grid) var(--grid);
+  }
+
+  .font-display {
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgb(var(--a1-rgb));
+  }
+
+  .card {
+    @apply relative bg-panel p-6;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+  }
+
+  .card::before,
+  .card::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 1px solid rgb(var(--a1-rgb));
+    pointer-events: none;
+  }
+
+  .card::before {
+    top: 8px;
+    left: 8px;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  .card::after {
+    bottom: 8px;
+    right: 8px;
+    border-left: 0;
+    border-top: 0;
+  }
+
+  .card--featured {
+    border-color: rgb(var(--a1-rgb) / 0.85);
+  }
+
+  .chip {
+    @apply inline-flex items-center px-3.5 py-1.5;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background: transparent;
+    color: rgb(var(--a1-rgb));
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .chip--btn {
+    @apply cursor-pointer transition-colors duration-150;
+  }
+
+  .chip--btn:hover {
+    background: var(--border-hover);
+  }
+
+  .chip--active {
+    background: var(--border-hover);
+    border-color: rgb(var(--a1-rgb));
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center px-5 py-3 cursor-pointer transition-colors duration-150;
+    border: 1px solid rgb(var(--a1-rgb));
+    border-radius: var(--radius);
+    background: transparent;
+    color: rgb(var(--ink-rgb));
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+
+  .btn:hover {
+    background: var(--border-hover);
+  }
+
+  .btn--ghost {
+    border-color: var(--border-color);
+    color: rgb(var(--ink-rgb) / 0.85);
+  }
+
+  .nav-link {
+    @apply font-mono text-xs uppercase tracking-widest transition-colors duration-150;
+    color: rgb(var(--ink-rgb) / 0.66);
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    color: rgb(var(--a1-rgb));
+  }
+
+  .nav-link--active {
+    color: rgb(var(--a1-rgb));
+    border-bottom: 1px solid rgb(var(--a1-rgb));
+    padding-bottom: 2px;
+  }
+
+  .fill-a1 { background-color: rgb(var(--a1-rgb)); }
+  .fill-a2 { background-color: rgb(var(--a2-rgb)); }
+  .fill-a3 { background-color: rgb(var(--a3-rgb)); }
+  .fill-a4 { background-color: rgb(var(--a4-rgb)); }
+
+  .divider {
+    @apply w-full;
+    height: 1px;
+    background: var(--border-color);
+  }
+
+  .rise {
+    animation: rise 0.5s ease-out both;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise {
+      animation: none;
+    }
+  }
+}
